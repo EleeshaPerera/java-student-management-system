@@ -1,13 +1,54 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    IO.println(String.format("Hello and welcome!"));
+import java.util.Scanner;
 
-    for (int i = 1; i <= 5; i++) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        StudentManager sm = new StudentManager();
+
+        while (true) {
+
+            System.out.println("\n1. Add Student");
+            System.out.println("2. View Students");
+            System.out.println("3. Search Student");
+            System.out.println("4. Delete Student");
+            System.out.println("5. Exit");
+
+            int choice = sc.nextInt();
+
+            if (choice == 1) {
+                System.out.print("ID: ");
+                int id = sc.nextInt();
+
+                System.out.print("Name: ");
+                String name = sc.next();
+
+                System.out.print("Age: ");
+                int age = sc.nextInt();
+
+                sm.addStudent(new Student(id, name, age));
+                System.out.println("Added Successfully");
+            }
+
+            else if (choice == 2) {
+                sm.viewStudents();
+            }
+
+            else if (choice == 3) {
+                System.out.print("Enter ID: ");
+                int id = sc.nextInt();
+                sm.searchStudent(id);
+            }
+
+            else if (choice == 4) {
+                System.out.print("Enter ID: ");
+                int id = sc.nextInt();
+                sm.deleteStudent(id);
+            }
+
+            else if (choice == 5) {
+                break;
+            }
+        }
     }
 }
